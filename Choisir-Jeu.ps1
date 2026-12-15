@@ -1,4 +1,4 @@
-param([switch]$Changer)
+param([switch]$Changer, [switch]$Stable)
 
 $ErrorActionPreference = 'Stop'
 $configPath = Join-Path $PSScriptRoot 'game-path.txt'
@@ -40,6 +40,14 @@ if ($game.FullName -cne $previous) {
         exe = $game.FullName
         exeBytes = $game.Length
     } | ConvertTo-Json | Set-Content -LiteralPath $configPath -Encoding UTF8
+}
+
+if ($Stable) {
+    $env:BLACKTSU_SELECTED_EXE = $game.FullName
+    $env:BLACKTSU_MINIMUM = '1'
+    $env:BLACKTSU_STABLE = '1'
+    & (Join-Path $PSScriptRoot 'Jouer-FPS.cmd')
+    exit $LASTEXITCODE
 }
 
 # Retablir une seule fois les reglages graphiques du 13/12 a 22 h 35.

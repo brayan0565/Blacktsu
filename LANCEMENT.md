@@ -11,7 +11,7 @@ Les donnees du jeu, les parties, les caches et les journaux locaux sont exclus.
 
 ## Profils de performances
 
-Utiliser Jouer.cmd une premiere fois pour enregistrer le chemin du jeu. Ensuite,
+Jouer.cmd et Jouer-Stable.cmd demandent le chemin du jeu au premier lancement. Ensuite,
 fermer le jeu et lancer un des profils suivants.
 
 - Jouer-FPS.cmd utilise le FSR a 40 %.

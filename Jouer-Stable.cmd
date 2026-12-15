@@ -1,6 +1,6 @@
 @echo off
 setlocal
-set "BLACKTSU_MINIMUM=1"
-set "BLACKTSU_STABLE=1"
-call "%~dp0Jouer-FPS.cmd" %*
+set "BLACKTSU_CHOOSER_SWITCH="
+if /i "%~1"=="--changer" set "BLACKTSU_CHOOSER_SWITCH=-Changer"
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0Choisir-Jeu.ps1" -Stable %BLACKTSU_CHOOSER_SWITCH%
 exit /b %ERRORLEVEL%
