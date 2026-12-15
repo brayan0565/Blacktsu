@@ -9,7 +9,6 @@
 !/bindings.ini
 !/ambient-live.txt
 !/settings-profil-13-decembre.ini.bak
-!/data/7952987A/settings.ini
 !/meshemu/batch.txt
 !/meshemu/corner.txt
 !/meshemu/prepass-bias.txt
@@ -22,4 +21,6 @@
 !/Jouer-FPS.cmd
 !/Jouer-Minimum.cmd
 !/Jouer-Stable.cmd
-!/data-minimum/7952987A/settings.ini
+!/settings-standard.ini
+!/settings-minimum.ini
+**/7952987A/

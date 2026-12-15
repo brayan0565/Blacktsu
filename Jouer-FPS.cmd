@@ -112,9 +112,12 @@ if errorlevel 1 (
     exit /b 0
 )
 
+call :init_settings "%~dp0data\7952987A" "%~dp0settings-standard.ini"
+if errorlevel 1 exit /b 1
 set "BLACKTSU_LOG=jeu-fps-%RANDOM%-%RANDOM%.log"
 if defined BLACKTSU_MINIMUM (
-    if not exist "%~dp0data-minimum\7952987A\settings.ini" exit /b 1
+    call :init_settings "%~dp0data-minimum\7952987A" "%~dp0settings-minimum.ini"
+    if errorlevel 1 exit /b 1
     for %%D in (saves storage) do (
         if not exist "%~dp0data-minimum\7952987A\%%D\." (
             if not exist "%~dp0data\7952987A\%%D\." mkdir "%~dp0data\7952987A\%%D"
@@ -141,3 +144,11 @@ if not "%CODE_JEU%"=="0" (
     pause
 )
 exit /b %CODE_JEU%
+
+:init_settings
+if exist "%~1\settings.ini" exit /b 0
+if not exist "%~1\." mkdir "%~1"
+copy /-Y "%~2" "%~1\settings.ini" <nul >nul
+if exist "%~1\settings.ini" exit /b 0
+echo Impossible de creer "%~1\settings.ini".
+exit /b 1

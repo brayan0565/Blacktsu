@@ -50,6 +50,13 @@ if ($Stable) {
     exit $LASTEXITCODE
 }
 
+$profileDirectory = Join-Path $PSScriptRoot 'data\7952987A'
+$settingsFile = Join-Path $profileDirectory 'settings.ini'
+if (!(Test-Path -LiteralPath $settingsFile -PathType Leaf)) {
+    New-Item -ItemType Directory -Path $profileDirectory -Force | Out-Null
+    [IO.File]::Copy((Join-Path $PSScriptRoot 'settings-standard.ini'), $settingsFile)
+}
+
 # Retablir une seule fois les reglages graphiques du 13/12 a 22 h 35.
 $launcher = Join-Path $PSScriptRoot 'run-Blacktsu.cmd'
 $cache384 = '8F4FE5C0175122BD696BAC3B49FC27A53A68EE15EEAC24EAC3A733C86A9F53E7'
