@@ -23,4 +23,13 @@
 !/Jouer-Stable.cmd
 !/settings-standard.ini
 !/settings-minimum.ini
-**/7952987A/
+!/Blacktsu.exe
+!/d3d12.dll
+!/LANCEMENT.md
+!/fsr/*
+!/shader-replace/*
+!/D3D12/*
+!/tools/**
+!/meshemu/tools/**
+!/licenses/*
+!/logs/.gitkeep
