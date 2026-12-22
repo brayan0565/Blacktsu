@@ -1,24 +1,26 @@
 # Lancer Blacktsu
-     
-Sur Windows, extraire le dossier complet ou cloner le depot, puis ouvrir Jouer.cmd.
-A la premiere ouverture, indiquer le chemin de game_scarlett_master.exe dans
-une installation de jeu existante. Conserver les fichiers du jeu dans leur
-dossier d'origine.
-     
-Le depot fournit Blacktsu, ses bibliotheques Direct3D et FSR, ses shaders de
-remplacement, les outils de conversion et la configuration enregistree.
-Les donnees du jeu, les parties, les caches et les journaux locaux sont exclus.
 
-## Profils de performances
+1. Extraire le dossier **complet** (ne pas lancer depuis l'archive).
+2. Ouvrir `Jouer.cmd`.
+3. Au premier lancement, indiquer le chemin de `game_scarlett_master.exe`
+   (une installation du jeu que vous possedez deja). Le chemin est memorise
+   dans `game-path.txt`. Pour le changer : `Jouer.cmd --changer`.
 
-Jouer.cmd et Jouer-Stable.cmd demandent le chemin du jeu au premier lancement. Ensuite,
-fermer le jeu et lancer un des profils suivants.
+Conserver les fichiers du jeu dans leur dossier d'origine : Blacktsu ne les copie pas.
 
-- Jouer-FPS.cmd utilise le FSR a 40 %.
-- Jouer-Minimum.cmd utilise FSR Ultra Performance et des details plus bas.
-- Jouer-Stable.cmd reduit aussi la distance d affichage et les pietons d ambiance.
-  Si la chaussee disparait, revenir a Jouer-Minimum.cmd.
+Ce depot fournit la couche de compatibilite, ses bibliotheques Direct3D et FSR,
+des shaders de remplacement, les outils de conversion et une configuration.
+Les donnees du jeu, les sauvegardes, les caches et les journaux locaux ne sont
+pas inclus. En cas de probleme, consulter `logs\jeu.log`.
 
-Les profils Minimum et Stable partagent les sauvegardes du profil principal.
-Ils creent les jonctions locales au premier lancement. Utiliser un dossier
-accessible en ecriture sur un volume NTFS.
+## Reglages
+
+- Resolution (defaut 1280x720) : `run-Blacktsu.cmd "<chemin du jeu>" 1600x900`.
+- FSR : modifier `LARP_UPSCALER_SCALE` dans `run-Blacktsu.cmd`
+  (0.50 par defaut ; plus bas = plus de fps, image moins nette).
+- Controles : `bindings.ini`.
+- Lumiere ambiante : `ambient-live.txt` (rechargee pendant le jeu).
+
+Les anciens profils `Jouer-FPS`, `Jouer-Minimum` et `Jouer-Stable` ont ete retires
+de cette version : leurs scripts n'etaient pas fournis. Le dossier `data-minimum/`
+(reglages graphiques bas) est conserve a titre de reference.

@@ -9,6 +9,7 @@ rem  Pascal (GTX 10) launcher for this package.
 rem
 rem  First time:  run-Blacktsu.cmd "F:\Games\YourGameFolder"
 rem  After that:  run-Blacktsu.cmd            (the folder is remembered)
+rem  Easier:      Jouer.cmd                   (asks for the path once)
 rem
 rem  Everything below is optional; the defaults are the ones tested on a
 rem  GTX 1080 Ti. Edit the values, not the commands.
@@ -39,7 +40,7 @@ if not defined GAMEDIR (
     echo.
     echo   Usage: run-Blacktsu.cmd "F:\Games\YourGameFolder"
     echo          or:  run-Blacktsu.cmd "F:\Games\YourGameFolder\game_scarlett_master.exe"
-    echo          or:  .\scripts\import-game.ps1 "F:\Games\YourGameFolder"   ^(once^)
+    echo          or:  Jouer.cmd   ^(asks for the path once and remembers it^)
     echo.
     pause
     exit /b 1
@@ -49,7 +50,7 @@ set "GAME_EXE=%GAMEDIR%\game_scarlett_master.exe"
 :check_game_exe
 if not exist "%GAME_EXE%" (
     echo   No game_scarlett_master.exe in "%GAMEDIR%"
-    echo   Point this at the folder that holds it, or run .\scripts\import-game.ps1
+    echo   Point this at the folder that holds it, or run Jouer.cmd --changer
     pause
     exit /b 1
 )
@@ -99,6 +100,7 @@ set "LARP_SKIP_INTRO=1"
 rem --- diagnostics -------------------------------------------------
 set "LARP_HITCH_MS=70"
 
+if not exist "%~dp0logs" mkdir "%~dp0logs"
 "%~dp0Blacktsu.exe" run "%GAME_EXE%" --execute --console series-s > "%~dp0logs\jeu.log" 2>&1
 set "CODE_JEU=%ERRORLEVEL%"
 if not "%CODE_JEU%"=="0" (
