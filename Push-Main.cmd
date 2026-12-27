@@ -19,6 +19,12 @@ if errorlevel 1 (
     git rev-parse -q --verify MERGE_HEAD >nul && goto conflit
     goto erreur
 )
+powershell -NoProfile -Command "$files = git log --full-history -m --format= --name-only --diff-filter=AMT --no-renames FETCH_HEAD..HEAD -- ':(glob,icase)**/7952987a/**'; if ($LASTEXITCODE -ne 0 -or $files) { exit 1 }"
+if errorlevel 1 (
+    echo Envoi bloque. Verifie les commits locaux pour le dossier prive 7952987A.
+    pause
+    exit /b 1
+)
 git push origin refs/heads/main:refs/heads/main || goto erreur
 echo Blacktsu est a jour sur GitHub.
 pause
