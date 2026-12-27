@@ -14,8 +14,7 @@ materiel (famille GTX 10, par exemple GTX 1060 6 Go).
 
 ## Utilisation rapide
 
-1. Extraire l'archive complete sur un volume NTFS.
-2. Lancer `Jouer.cmd` et indiquer le chemin de `game_scarlett_master.exe`.
+1. Lancer `Jouer.cmd` et indiquer le chemin de `game_scarlett_master.exe`.
 
 Details et reglages : [LANCEMENT.md](LANCEMENT.md).
 
