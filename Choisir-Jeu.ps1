@@ -19,7 +19,17 @@ function Get-GameExecutable([string]$Path) {
 }
 
 $game = $null
-if (!$Changer) { $game = Get-GameExecutable $previous }
+if (!$Changer) {
+    $game = Get-GameExecutable $previous
+    if (!$game) {
+        foreach ($folder in @($PSScriptRoot, (Join-Path $PSScriptRoot 'jeu'),
+                              (Join-Path $PSScriptRoot 'game'), (Split-Path $PSScriptRoot -Parent))) {
+            if (!$folder) { continue }
+            $game = Get-GameExecutable (Join-Path $folder 'game_scarlett_master.exe')
+            if ($game) { break }
+        }
+    }
+}
 
 while (!$game) {
     if ($previous) { Write-Host "Chemin enregistre : $previous" }
@@ -39,9 +49,11 @@ if ($game.FullName -cne $previous) {
         folder   = $game.DirectoryName
         exe      = $game.FullName
         exeBytes = $game.Length
-    } | ConvertTo-Json | Set-Content -LiteralPath $configPath -Encoding UTF8
+    } | ConvertTo-Json | Set-Content -LiteralPath $configPath -Encoding UTF8 -ErrorAction Continue
 }
 
 $env:BLACKTSU_SELECTED_EXE = $game.FullName
-& (Join-Path $PSScriptRoot 'run-Blacktsu.cmd')
+$resolution = '1280x720'
+# The empty first argument keeps the selected path in the environment.
+& (Join-Path $PSScriptRoot 'run-Blacktsu.cmd') '""' $resolution
 exit $LASTEXITCODE

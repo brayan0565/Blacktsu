@@ -4,6 +4,9 @@
 !/.gitignore
 !/README.md
 !/Jouer.cmd
+!/Push-Main.cmd
+!/Test-Ultra.cmd
+!/Test-Ultra.ps1
 !/Choisir-Jeu.ps1
 !/run-Blacktsu.cmd
 !/bindings.ini
@@ -22,4 +25,11 @@
 !/LANCEMENT.md
 !/SOURCE.md
 !/SHA256SUMS.txt
+!/Lanceur/*.cs
+!/Lanceur/*.xaml
+!/Lanceur/1.png
+!/Lanceur/2.png
+!/Lanceur/*.ps1
+!/Lanceur/*.md
+!/Blacktsu Launcher.exe
 game-path.txt

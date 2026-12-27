@@ -62,13 +62,19 @@ if exist "%~dp0fsr\amd_fidelityfx_loader_dx12.dll" set "LARP_FSR_PATH=%~dp0fsr"
 
 rem --- picture -----------------------------------------------------
 set "LARP_UPSCALER=fsr"
-set "LARP_UPSCALER_SCALE=0.50"
+set "LARP_UPSCALER_SCALE=0.4"
 set "LARP_SHARPENING=off"
 set "LARP_TEXTURE_DETAIL=0"
-set "LARP_FRAME_GENERATOR="
-set "LARP_FRAME_GENERATION=off"
+rem MVFG interpolates one frame between game frames on GTX 10 cards.
+set "LARP_FRAME_GENERATOR=mvfg"
+set "LARP_FRAME_GENERATION=2x"
+if defined BLACKTSU_SANS_FG (
+    set "LARP_FRAME_GENERATOR="
+    set "LARP_FRAME_GENERATION=off"
+)
 set "LARP_FG_HUDLESS=1"
-set "LARP_FG_TURN_RESET=8"
+rem At 15 fps, allow turns up to 180 degrees/s before resetting interpolation.
+set "LARP_FG_TURN_RESET=12"
 rem  Distant shadow cascades drop their mesh draws: free frames (measured).
 set "LARP_SKIP_SHADOW_MESH=far"
 set "LARP_FRAME_RATE=30"
@@ -100,11 +106,20 @@ set "LARP_SKIP_INTRO=1"
 rem --- diagnostics -------------------------------------------------
 set "LARP_HITCH_MS=70"
 
+set "GAME_LOG=jeu.log"
+if "%BLACKTSU_TEST_ULTRA%"=="1" (
+    set "LARP_DATA_DIR=%~dp0data-ultra"
+    set "LARP_UPSCALER_SCALE="
+    set "LARP_SHARPENING=0.3"
+    set "LARP_SKIP_SHADOW_MESH="
+    set "GAME_LOG=jeu-ultra.log"
+)
+
 if not exist "%~dp0logs" mkdir "%~dp0logs"
-"%~dp0Blacktsu.exe" run "%GAME_EXE%" --execute --console series-s > "%~dp0logs\jeu.log" 2>&1
+"%~dp0Blacktsu.exe" run "%GAME_EXE%" --execute --console series-s > "%~dp0logs\%GAME_LOG%" 2>&1
 set "CODE_JEU=%ERRORLEVEL%"
 if not "%CODE_JEU%"=="0" (
-    echo Le jeu s'est arrete. Consulte logs\jeu.log.
+    echo Le jeu s'est arrete. Consulte logs\%GAME_LOG%.
     pause
 )
 exit /b %CODE_JEU%
