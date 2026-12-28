@@ -14,7 +14,7 @@ materiel (famille GTX 10, par exemple GTX 1060 6 Go).
 
 ## Utilisation rapide
 
-1. Lancer `Jouer.cmd` et indiquer le chemin de `game_scarlett_master.exe`.
+1. Lancer `Jouer.cmd ou Jouer-opti-GTX1060.cmd` et indiquer le chemin de `game_scarlett_master.exe`.
 
 Details et reglages : [LANCEMENT.md](LANCEMENT.md).
 
@@ -60,7 +60,7 @@ older GPUs without hardware mesh shaders or ray tracing (GTX 10 series, e.g. GTX
 > **This repository contains no game files and is not the game.**
 > You must supply your own, legally obtained copy. Not affiliated with Rockstar Games or Take-Two.
 
-**Quick start:** extract the full archive to an NTFS volume, run `Jouer.cmd`, and enter the path to
+**Quick start:** extract the full archive to an NTFS volume, run `Jouer.cmd or Jouer-opti-GTX1060.cmd`, and enter the path to
 `game_scarlett_master.exe`. See [LANCEMENT.md](LANCEMENT.md).
 
 **Performance (author-reported, not independently verified), GTX 1060 6 GB, game alone:**
